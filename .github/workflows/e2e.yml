@@ -23,6 +23,7 @@ jobs:
           node-version: '20'
           cache: npm
       - run: npm ci
+      - run: npm run fonts
       # Sin descarga de Chromium: Playwright usa el Google Chrome que trae ubuntu-latest (channel: chrome).
       - name: Install ffmpeg (videos de retain-on-failure)
         run: npx playwright install ffmpeg

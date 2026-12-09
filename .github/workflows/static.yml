@@ -30,6 +30,9 @@ jobs:
         uses: actions/configure-pages@v5
       # Lista blanca: solo se publica lo que el sitio sirve. CLAUDE.md, tests, scripts,
       # configs y assets/originals quedan fuera. Archivo público nuevo → añadirlo aquí.
+      # Fontshare (ITF FFL): se alojan en el sitio pero no se versionan. Falla si no bajan.
+      - name: Fetch fonts
+        run: node scripts/fetch-fonts.mjs
       - name: Build site
         run: |
           mkdir _site

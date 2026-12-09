@@ -1,5 +1,63 @@
 /* 2DATO landing — W6 Hybrid design tokens + base helpers */
 
+/* Fuentes alojadas en el sitio: Clash Display y Switzer (Fontshare, ITF Free Font License),
+   JetBrains Mono (OFL). */
+@font-face {
+    font-family: 'Clash Display';
+    src: url('assets/fonts/ClashDisplay-400.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Clash Display';
+    src: url('assets/fonts/ClashDisplay-500.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Clash Display';
+    src: url('assets/fonts/ClashDisplay-600.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Switzer;
+    src: url('assets/fonts/Switzer-400.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Switzer;
+    src: url('assets/fonts/Switzer-500.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Switzer;
+    src: url('assets/fonts/Switzer-600.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'JetBrains Mono';
+    src: url('assets/fonts/JetBrainsMono-latin.woff2') format('woff2');
+    font-weight: 400 800;
+    font-style: normal;
+    font-display: swap;
+}
+
 :root {
     /* Brand palette */
     --navy: #0e1c32;
@@ -22,8 +80,8 @@
     --ink: #0e1c32;
 
     /* Type */
-    --display: 'Space Grotesk', 'Helvetica Neue', 'Arial', sans-serif;
-    --body: 'Inter', 'Helvetica Neue', 'Arial', sans-serif;
+    --display: 'Clash Display', 'Helvetica Neue', 'Arial', sans-serif;
+    --body: 'Switzer', 'Helvetica Neue', 'Arial', sans-serif;
     --mono: 'JetBrains Mono', 'SF Mono', 'Menlo', monospace;
 
     /* Scale */
@@ -193,15 +251,6 @@ section {
     background: var(--green);
     vertical-align: baseline;
     margin-left: 0.1em;
-}
-
-/* Grid texture (Grilla de Datos, brand guide) */
-.grid-bg {
-    background-image:
-        linear-gradient(var(--navy-15) 1px, transparent 1px),
-        linear-gradient(90deg, var(--navy-15) 1px, transparent 1px);
-    background-size: 48px 48px;
-    background-position: -1px -1px;
 }
 
 /* ========================================================================
@@ -406,7 +455,7 @@ section {
     font-family: var(--display);
     font-size: 72px;
     line-height: 1.02;
-    letter-spacing: -2.5px;
+    letter-spacing: -1px;
     font-weight: 600;
     color: var(--navy);
     margin: 0 0 24px;
@@ -570,58 +619,7 @@ section {
     }
 }
 
-/* ========================================================================
-   Section: Outcomes strip (R3)
-   ======================================================================== */
-
-.outcomes {
-    background: #fff;
-    border-top: 1px solid var(--navy-15);
-    border-bottom: 1px solid var(--navy-15);
-    padding: 48px 32px;
-}
-
-.outcomes-inner {
-    max-width: var(--maxw);
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 48px;
-}
-
-.outcome {
-    border-left: 2px solid var(--green);
-    padding-left: 18px;
-}
-
-.outcome .num {
-    font-family: var(--display);
-    font-size: 38px;
-    font-weight: 600;
-    color: var(--navy);
-    letter-spacing: -1.5px;
-    line-height: 1;
-}
-
-.outcome .num .pct {
-    color: var(--green);
-    font-size: 26px;
-    margin-left: 2px;
-    vertical-align: top;
-}
-
-.outcome .num .pct--latam {
-    margin-left: 4px;
-}
-
-.outcome .lab {
-    font-size: 13px;
-    color: var(--navy-75);
-    margin-top: 8px;
-    line-height: 1.4;
-}
-
-/* Hero + outcomes responsive (matches prototype @media 960) */
+/* Hero responsive (matches prototype @media 960) */
 @media (max-width: 960px) {
     .hero-inner {
         grid-template-columns: 1fr;
@@ -642,11 +640,6 @@ section {
         width: 78px;
         height: 78px;
         margin: -39px 0 0 -39px;
-    }
-
-    .outcomes-inner {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 24px;
     }
 }
 
@@ -670,10 +663,10 @@ section {
     font-family: var(--display);
     font-size: 52px;
     font-weight: 500;
-    letter-spacing: -1.5px;
+    letter-spacing: -0.5px;
     line-height: 1.05;
     color: var(--navy);
-    margin: 16px 0 0;
+    margin: 0;
 }
 
 .caps-title .green,
@@ -722,22 +715,12 @@ section {
    --green-dark (#057a56) on white is ~5.3:1, passes AA.
    Element is aria-hidden (decorative ordinal) but fixed for completeness. */
 .cap-num {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 1.5px;
+    font-family: var(--display);
+    font-size: 32px;
+    line-height: 1;
+    letter-spacing: 0;
     color: var(--green-dark);
     font-weight: 600;
-}
-
-.cap-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    background: var(--green-15);
-    color: var(--green);
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
 .cap h3 {
@@ -746,7 +729,7 @@ section {
     font-weight: 600;
     color: var(--navy);
     margin: 0;
-    letter-spacing: -0.4px;
+    letter-spacing: 0;
 }
 
 .cap p {
@@ -794,10 +777,10 @@ section {
     font-family: var(--display);
     font-size: 52px;
     font-weight: 500;
-    letter-spacing: -1.5px;
+    letter-spacing: -0.5px;
     line-height: 1.05;
     color: #fff;
-    margin: 16px 0 24px;
+    margin: 0 0 24px;
 }
 
 .approach .pitch {
@@ -806,15 +789,6 @@ section {
     line-height: 1.6;
     max-width: 360px;
     margin: 0;
-}
-
-/* Inside .approach the eyebrow flips to white-on-navy. */
-.approach .eyebrow {
-    color: rgb(255 255 255 / 55%);
-}
-
-.approach .eyebrow::before {
-    background: var(--green);
 }
 
 /* Steps as semantic ordered list — improves AT semantics over the prototype
@@ -855,7 +829,7 @@ section {
     font-size: 22px;
     font-weight: 500;
     margin: 0 0 6px;
-    letter-spacing: -0.3px;
+    letter-spacing: 0;
     color: #fff;
 }
 
@@ -939,22 +913,14 @@ section {
     position: relative;
 }
 
-.promise .eyebrow {
-    color: rgb(255 255 255 / 55%);
-}
-
-.promise .eyebrow::before {
-    background: var(--green);
-}
-
 .promise blockquote {
     font-family: var(--display);
     font-size: 44px;
     line-height: 1.18;
     font-weight: 400;
-    letter-spacing: -1px;
+    letter-spacing: -0.5px;
     color: #fff;
-    margin: 28px 0 24px;
+    margin: 0 0 24px;
 }
 
 .promise blockquote .green {
@@ -987,9 +953,9 @@ section {
     font-family: var(--display);
     font-size: 44px;
     font-weight: 500;
-    letter-spacing: -1.2px;
+    letter-spacing: -0.5px;
     color: var(--navy);
-    margin: 16px 0 0;
+    margin: 0;
 }
 
 .inds-grid {
@@ -1062,9 +1028,9 @@ section {
     font-family: var(--display);
     font-size: 36px;
     font-weight: 500;
-    letter-spacing: -1px;
+    letter-spacing: -0.5px;
     color: var(--navy);
-    margin: 12px 0 0;
+    margin: 0;
 }
 
 .team-head .tagline {
@@ -1222,20 +1188,14 @@ section {
     z-index: 1;
 }
 
-/* Mirror of `.promise .eyebrow` — flips text white-on-navy without overriding
-   the green accent bar (the global rule already paints `::before` green). */
-.cta .eyebrow {
-    color: rgb(255 255 255 / 60%);
-}
-
 .cta h2 {
     font-family: var(--display);
     font-size: 56px;
     line-height: 1.02;
-    letter-spacing: -1.5px;
+    letter-spacing: -0.5px;
     font-weight: 500;
     color: #fff;
-    margin: 16px 0 20px;
+    margin: 0 0 20px;
 }
 
 .cta h2 .green {

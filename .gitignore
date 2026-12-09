@@ -24,3 +24,8 @@ artifacts/
 
 # Instrucciones locales para Claude Code (no se versionan ni se publican)
 CLAUDE.md
+
+# Fuentes de Fontshare: la ITF FFL prohíbe ponerlas en un repo público.
+# Se descargan con `npm run fonts` (local, E2E y despliegue).
+assets/fonts/ClashDisplay-*.woff2
+assets/fonts/Switzer-*.woff2
